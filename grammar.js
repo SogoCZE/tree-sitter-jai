@@ -383,6 +383,7 @@ module.exports = grammar({
 
 		asm_statement: $ => seq(
 			'#asm',
+			optional(seq(',', sepBy1(',', field('modifier', $.identifier)))),
 			optional(sepBy1(',', field('feature', $.identifier))),
 			'{',
 			optional($.asm_body),
@@ -941,6 +942,12 @@ module.exports = grammar({
 			))),
 			prec.left(PREC.MEMBER, seq(
 				'.',
+				'[',
+				sepBy(',', choice($._expression, $.brace_literal)),
+				optional(','),
+				']',
+			)),
+			prec(-1, seq(
 				'[',
 				sepBy(',', choice($._expression, $.brace_literal)),
 				optional(','),
