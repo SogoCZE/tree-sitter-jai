@@ -126,6 +126,10 @@
         },
         {
           "type": "SYMBOL",
+          "name": "scope_bind_directive"
+        },
+        {
+          "type": "SYMBOL",
           "name": "module_parameters_directive"
         },
         {
@@ -1521,6 +1525,27 @@
             "type": "CHOICE",
             "members": [
               {
+                "type": "SEQ",
+                "members": [
+                  {
+                    "type": "STRING",
+                    "value": ","
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "modifier"
+                  }
+                ]
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
+          },
+          {
+            "type": "CHOICE",
+            "members": [
+              {
                 "type": "FIELD",
                 "name": "value",
                 "content": {
@@ -1822,6 +1847,48 @@
           ]
         },
         {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": ","
+                },
+                {
+                  "type": "SEQ",
+                  "members": [
+                    {
+                      "type": "SYMBOL",
+                      "name": "modifier"
+                    },
+                    {
+                      "type": "REPEAT",
+                      "content": {
+                        "type": "SEQ",
+                        "members": [
+                          {
+                            "type": "STRING",
+                            "value": ","
+                          },
+                          {
+                            "type": "SYMBOL",
+                            "name": "modifier"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
           "type": "SYMBOL",
           "name": "_statement"
         }
@@ -1873,7 +1940,7 @@
                     "members": [
                       {
                         "type": "SYMBOL",
-                        "name": "identifier"
+                        "name": "modifier"
                       },
                       {
                         "type": "REPEAT",
@@ -1886,7 +1953,7 @@
                             },
                             {
                               "type": "SYMBOL",
-                              "name": "identifier"
+                              "name": "modifier"
                             }
                           ]
                         }
@@ -2208,6 +2275,108 @@
                 "value": "#scope_export"
               }
             ]
+          },
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "STRING",
+                "value": ";"
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "scope_bind_directive": {
+      "type": "PREC_RIGHT",
+      "value": 0,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "STRING",
+            "value": "#scope_bind"
+          },
+          {
+            "type": "STRING",
+            "value": "("
+          },
+          {
+            "type": "FIELD",
+            "name": "scope",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_expression"
+            }
+          },
+          {
+            "type": "STRING",
+            "value": ")"
+          },
+          {
+            "type": "STRING",
+            "value": "("
+          },
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SEQ",
+                "members": [
+                  {
+                    "type": "FIELD",
+                    "name": "name",
+                    "content": {
+                      "type": "SYMBOL",
+                      "name": "identifier"
+                    }
+                  },
+                  {
+                    "type": "REPEAT",
+                    "content": {
+                      "type": "SEQ",
+                      "members": [
+                        {
+                          "type": "STRING",
+                          "value": ","
+                        },
+                        {
+                          "type": "FIELD",
+                          "name": "name",
+                          "content": {
+                            "type": "SYMBOL",
+                            "name": "identifier"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
+          },
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "STRING",
+                "value": ","
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
+          },
+          {
+            "type": "STRING",
+            "value": ")"
           },
           {
             "type": "CHOICE",
@@ -2714,7 +2883,7 @@
                     "members": [
                       {
                         "type": "SYMBOL",
-                        "name": "insert_modifier"
+                        "name": "modifier"
                       },
                       {
                         "type": "REPEAT",
@@ -2727,7 +2896,7 @@
                             },
                             {
                               "type": "SYMBOL",
-                              "name": "insert_modifier"
+                              "name": "modifier"
                             }
                           ]
                         }
@@ -2782,15 +2951,19 @@
         ]
       }
     },
-    "insert_modifier": {
+    "modifier": {
       "type": "PREC_RIGHT",
       "value": 0,
       "content": {
         "type": "SEQ",
         "members": [
           {
-            "type": "SYMBOL",
-            "name": "identifier"
+            "type": "FIELD",
+            "name": "name",
+            "content": {
+              "type": "SYMBOL",
+              "name": "identifier"
+            }
           },
           {
             "type": "CHOICE",
@@ -7269,6 +7442,14 @@
         {
           "type": "STRING",
           "value": "#command_line_arguments"
+        },
+        {
+          "type": "STRING",
+          "value": "#scope_current"
+        },
+        {
+          "type": "STRING",
+          "value": "#scope_caller"
         }
       ]
     },
@@ -7296,6 +7477,34 @@
               {
                 "type": "STRING",
                 "value": "#procedure_name"
+              },
+              {
+                "type": "STRING",
+                "value": "#scope_ident"
+              },
+              {
+                "type": "STRING",
+                "value": "#scope_arguments"
+              },
+              {
+                "type": "STRING",
+                "value": "#scope_returns"
+              },
+              {
+                "type": "STRING",
+                "value": "#scope_constants"
+              },
+              {
+                "type": "STRING",
+                "value": "#scope_body"
+              },
+              {
+                "type": "STRING",
+                "value": "#scope_parent"
+              },
+              {
+                "type": "STRING",
+                "value": "#scope_make"
               }
             ]
           },

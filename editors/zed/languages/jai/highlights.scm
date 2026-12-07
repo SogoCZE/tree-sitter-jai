@@ -68,7 +68,7 @@
   (#any-of? @type.builtin
     "int" "s8" "s16" "s32" "s64" "u8" "u16" "u32" "u64"
     "float" "float32" "float64" "bool" "string" "void"
-    "Any" "Type" "Code"))
+    "Any" "Type" "Code" "Scope"))
 
 ((identifier) @constant
   (#match? @constant "^[A-Z][A-Z0-9_]+$"))
@@ -93,6 +93,8 @@
 ((identifier) @variable.special
   (#any-of? @variable.special "it" "it_index" "context" "temp"))
 
+(modifier name: (identifier) @keyword.modifier)
+
 (break_statement label: (identifier) @label)
 (continue_statement label: (identifier) @label)
 
@@ -111,6 +113,8 @@
   "#import" "#load" "#run" "#insert" "#insert_internal"
   "#char" "#string" "#code"
   "#scope_file" "#scope_module" "#scope_export"
+  "#scope_current" "#scope_caller" "#scope_ident" "#scope_arguments" "#scope_returns"
+  "#scope_constants" "#scope_body" "#scope_parent" "#scope_make" "#scope_bind"
   "#module_parameters" "#add_context" "#placeholder" "#poke_name"
   "#program_export" "#no_reset" "#bytes" "#asm"
   "#type" "#bake_arguments" "#bake_constants" "#library"

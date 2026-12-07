@@ -2490,6 +2490,10 @@
           "named": true
         },
         {
+          "type": "scope_bind_directive",
+          "named": true
+        },
+        {
           "type": "scope_directive",
           "named": true
         },
@@ -3337,6 +3341,10 @@
           "named": true
         },
         {
+          "type": "scope_bind_directive",
+          "named": true
+        },
+        {
           "type": "scope_directive",
           "named": true
         },
@@ -3943,7 +3951,7 @@
     "named": true,
     "fields": {},
     "children": {
-      "multiple": false,
+      "multiple": true,
       "required": true,
       "types": [
         {
@@ -4011,6 +4019,10 @@
           "named": true
         },
         {
+          "type": "modifier",
+          "named": true
+        },
+        {
           "type": "module_parameters_directive",
           "named": true
         },
@@ -4040,6 +4052,10 @@
         },
         {
           "type": "return_statement",
+          "named": true
+        },
+        {
+          "type": "scope_bind_directive",
           "named": true
         },
         {
@@ -4389,6 +4405,10 @@
         },
         {
           "type": "return_statement",
+          "named": true
+        },
+        {
+          "type": "scope_bind_directive",
           "named": true
         },
         {
@@ -4947,6 +4967,10 @@
           },
           {
             "type": "return_statement",
+            "named": true
+          },
+          {
+            "type": "scope_bind_directive",
             "named": true
           },
           {
@@ -5531,6 +5555,10 @@
           "named": true
         },
         {
+          "type": "scope_bind_directive",
+          "named": true
+        },
+        {
           "type": "scope_directive",
           "named": true
         },
@@ -5651,6 +5679,10 @@
           },
           {
             "type": "return_statement",
+            "named": true
+          },
+          {
+            "type": "scope_bind_directive",
             "named": true
           },
           {
@@ -5939,6 +5971,10 @@
           },
           {
             "type": "return_statement",
+            "named": true
+          },
+          {
+            "type": "scope_bind_directive",
             "named": true
           },
           {
@@ -7123,10 +7159,6 @@
           "named": true
         },
         {
-          "type": "insert_modifier",
-          "named": true
-        },
-        {
           "type": "insert_parameters",
           "named": true
         },
@@ -7148,6 +7180,10 @@
         },
         {
           "type": "member_type",
+          "named": true
+        },
+        {
+          "type": "modifier",
           "named": true
         },
         {
@@ -7212,181 +7248,6 @@
         },
         {
           "type": "unary_dot",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "insert_modifier",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "array_literal",
-          "named": true
-        },
-        {
-          "type": "array_type",
-          "named": true
-        },
-        {
-          "type": "autocast_expression",
-          "named": true
-        },
-        {
-          "type": "backtick_identifier",
-          "named": true
-        },
-        {
-          "type": "bake_expression",
-          "named": true
-        },
-        {
-          "type": "binary_expression",
-          "named": true
-        },
-        {
-          "type": "boolean",
-          "named": true
-        },
-        {
-          "type": "call_expression",
-          "named": true
-        },
-        {
-          "type": "cast_expression",
-          "named": true
-        },
-        {
-          "type": "char_literal",
-          "named": true
-        },
-        {
-          "type": "code_expression",
-          "named": true
-        },
-        {
-          "type": "context_type",
-          "named": true
-        },
-        {
-          "type": "directive_call",
-          "named": true
-        },
-        {
-          "type": "directive_expression",
-          "named": true
-        },
-        {
-          "type": "enum_type",
-          "named": true
-        },
-        {
-          "type": "here_string",
-          "named": true
-        },
-        {
-          "type": "identifier",
-          "named": true
-        },
-        {
-          "type": "ifx_expression",
-          "named": true
-        },
-        {
-          "type": "import_expression",
-          "named": true
-        },
-        {
-          "type": "index_expression",
-          "named": true
-        },
-        {
-          "type": "inline_expression",
-          "named": true
-        },
-        {
-          "type": "insert_expression",
-          "named": true
-        },
-        {
-          "type": "lambda_expression",
-          "named": true
-        },
-        {
-          "type": "library_expression",
-          "named": true
-        },
-        {
-          "type": "load_expression",
-          "named": true
-        },
-        {
-          "type": "member_expression",
-          "named": true
-        },
-        {
-          "type": "null",
-          "named": true
-        },
-        {
-          "type": "number",
-          "named": true
-        },
-        {
-          "type": "parenthesized_expression",
-          "named": true
-        },
-        {
-          "type": "pointer_dereference",
-          "named": true
-        },
-        {
-          "type": "polymorphic_type",
-          "named": true
-        },
-        {
-          "type": "postfix_cast",
-          "named": true
-        },
-        {
-          "type": "prefix_dereference",
-          "named": true
-        },
-        {
-          "type": "procedure",
-          "named": true
-        },
-        {
-          "type": "run_expression",
-          "named": true
-        },
-        {
-          "type": "string_literal",
-          "named": true
-        },
-        {
-          "type": "struct_literal",
-          "named": true
-        },
-        {
-          "type": "struct_type",
-          "named": true
-        },
-        {
-          "type": "type_directive",
-          "named": true
-        },
-        {
-          "type": "unary_dot",
-          "named": true
-        },
-        {
-          "type": "unary_expression",
           "named": true
         }
       ]
@@ -8065,6 +7926,192 @@
         },
         {
           "type": "parameterized_type",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "modifier",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "array_literal",
+          "named": true
+        },
+        {
+          "type": "array_type",
+          "named": true
+        },
+        {
+          "type": "autocast_expression",
+          "named": true
+        },
+        {
+          "type": "backtick_identifier",
+          "named": true
+        },
+        {
+          "type": "bake_expression",
+          "named": true
+        },
+        {
+          "type": "binary_expression",
+          "named": true
+        },
+        {
+          "type": "boolean",
+          "named": true
+        },
+        {
+          "type": "call_expression",
+          "named": true
+        },
+        {
+          "type": "cast_expression",
+          "named": true
+        },
+        {
+          "type": "char_literal",
+          "named": true
+        },
+        {
+          "type": "code_expression",
+          "named": true
+        },
+        {
+          "type": "context_type",
+          "named": true
+        },
+        {
+          "type": "directive_call",
+          "named": true
+        },
+        {
+          "type": "directive_expression",
+          "named": true
+        },
+        {
+          "type": "enum_type",
+          "named": true
+        },
+        {
+          "type": "here_string",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "ifx_expression",
+          "named": true
+        },
+        {
+          "type": "import_expression",
+          "named": true
+        },
+        {
+          "type": "index_expression",
+          "named": true
+        },
+        {
+          "type": "inline_expression",
+          "named": true
+        },
+        {
+          "type": "insert_expression",
+          "named": true
+        },
+        {
+          "type": "lambda_expression",
+          "named": true
+        },
+        {
+          "type": "library_expression",
+          "named": true
+        },
+        {
+          "type": "load_expression",
+          "named": true
+        },
+        {
+          "type": "member_expression",
+          "named": true
+        },
+        {
+          "type": "null",
+          "named": true
+        },
+        {
+          "type": "number",
+          "named": true
+        },
+        {
+          "type": "parenthesized_expression",
+          "named": true
+        },
+        {
+          "type": "pointer_dereference",
+          "named": true
+        },
+        {
+          "type": "polymorphic_type",
+          "named": true
+        },
+        {
+          "type": "postfix_cast",
+          "named": true
+        },
+        {
+          "type": "prefix_dereference",
+          "named": true
+        },
+        {
+          "type": "procedure",
+          "named": true
+        },
+        {
+          "type": "run_expression",
+          "named": true
+        },
+        {
+          "type": "string_literal",
+          "named": true
+        },
+        {
+          "type": "struct_literal",
+          "named": true
+        },
+        {
+          "type": "struct_type",
+          "named": true
+        },
+        {
+          "type": "type_directive",
+          "named": true
+        },
+        {
+          "type": "unary_dot",
+          "named": true
+        },
+        {
+          "type": "unary_expression",
           "named": true
         }
       ]
@@ -9192,6 +9239,10 @@
         },
         {
           "type": "return_statement",
+          "named": true
+        },
+        {
+          "type": "scope_bind_directive",
           "named": true
         },
         {
@@ -11006,7 +11057,7 @@
       "required": false,
       "types": [
         {
-          "type": "identifier",
+          "type": "modifier",
           "named": true
         }
       ]
@@ -11275,6 +11326,16 @@
           }
         ]
       }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "modifier",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -11660,6 +11721,192 @@
     }
   },
   {
+    "type": "scope_bind_directive",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "scope": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "array_literal",
+            "named": true
+          },
+          {
+            "type": "array_type",
+            "named": true
+          },
+          {
+            "type": "autocast_expression",
+            "named": true
+          },
+          {
+            "type": "backtick_identifier",
+            "named": true
+          },
+          {
+            "type": "bake_expression",
+            "named": true
+          },
+          {
+            "type": "binary_expression",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "call_expression",
+            "named": true
+          },
+          {
+            "type": "cast_expression",
+            "named": true
+          },
+          {
+            "type": "char_literal",
+            "named": true
+          },
+          {
+            "type": "code_expression",
+            "named": true
+          },
+          {
+            "type": "context_type",
+            "named": true
+          },
+          {
+            "type": "directive_call",
+            "named": true
+          },
+          {
+            "type": "directive_expression",
+            "named": true
+          },
+          {
+            "type": "enum_type",
+            "named": true
+          },
+          {
+            "type": "here_string",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "ifx_expression",
+            "named": true
+          },
+          {
+            "type": "import_expression",
+            "named": true
+          },
+          {
+            "type": "index_expression",
+            "named": true
+          },
+          {
+            "type": "inline_expression",
+            "named": true
+          },
+          {
+            "type": "insert_expression",
+            "named": true
+          },
+          {
+            "type": "lambda_expression",
+            "named": true
+          },
+          {
+            "type": "library_expression",
+            "named": true
+          },
+          {
+            "type": "load_expression",
+            "named": true
+          },
+          {
+            "type": "member_expression",
+            "named": true
+          },
+          {
+            "type": "null",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
+            "named": true
+          },
+          {
+            "type": "pointer_dereference",
+            "named": true
+          },
+          {
+            "type": "polymorphic_type",
+            "named": true
+          },
+          {
+            "type": "postfix_cast",
+            "named": true
+          },
+          {
+            "type": "prefix_dereference",
+            "named": true
+          },
+          {
+            "type": "procedure",
+            "named": true
+          },
+          {
+            "type": "run_expression",
+            "named": true
+          },
+          {
+            "type": "string_literal",
+            "named": true
+          },
+          {
+            "type": "struct_literal",
+            "named": true
+          },
+          {
+            "type": "struct_type",
+            "named": true
+          },
+          {
+            "type": "type_directive",
+            "named": true
+          },
+          {
+            "type": "unary_dot",
+            "named": true
+          },
+          {
+            "type": "unary_expression",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "scope_directive",
     "named": true,
     "fields": {}
@@ -11767,6 +12014,10 @@
         },
         {
           "type": "return_statement",
+          "named": true
+        },
+        {
+          "type": "scope_bind_directive",
           "named": true
         },
         {
@@ -12084,6 +12335,10 @@
         },
         {
           "type": "return_statement",
+          "named": true
+        },
+        {
+          "type": "scope_bind_directive",
           "named": true
         },
         {
@@ -13927,6 +14182,10 @@
             "named": true
           },
           {
+            "type": "scope_bind_directive",
+            "named": true
+          },
+          {
             "type": "scope_directive",
             "named": true
           },
@@ -14371,6 +14630,30 @@
     "named": false
   },
   {
+    "type": "#scope_arguments",
+    "named": false
+  },
+  {
+    "type": "#scope_bind",
+    "named": false
+  },
+  {
+    "type": "#scope_body",
+    "named": false
+  },
+  {
+    "type": "#scope_caller",
+    "named": false
+  },
+  {
+    "type": "#scope_constants",
+    "named": false
+  },
+  {
+    "type": "#scope_current",
+    "named": false
+  },
+  {
     "type": "#scope_export",
     "named": false
   },
@@ -14379,7 +14662,23 @@
     "named": false
   },
   {
+    "type": "#scope_ident",
+    "named": false
+  },
+  {
+    "type": "#scope_make",
+    "named": false
+  },
+  {
     "type": "#scope_module",
+    "named": false
+  },
+  {
+    "type": "#scope_parent",
+    "named": false
+  },
+  {
+    "type": "#scope_returns",
     "named": false
   },
   {

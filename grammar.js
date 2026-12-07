@@ -119,6 +119,7 @@ module.exports = grammar({
 			$.asm_statement,
 			$.checked_block,
 			$.scope_directive,
+			$.scope_bind_directive,
 			$.module_parameters_directive,
 			$.add_context_directive,
 			$.placeholder_directive,
@@ -285,6 +286,7 @@ module.exports = grammar({
 
 		return_statement: $ => prec.right(seq(
 			choice('return', alias(token(prec(2, '`return')), '`return')),
+			optional(seq(',', $.modifier)),
 			optional(field('value', $.return_value_list)),
 			optional(';'),
 		)),
@@ -326,12 +328,13 @@ module.exports = grammar({
 
 		defer_statement: $ => seq(
 			choice('defer', alias(token(prec(2, '`defer')), '`defer')),
+			optional(seq(',', sepBy1(',', $.modifier))),
 			$._statement,
 		),
 
 		push_context_statement: $ => prec.right(seq(
 			choice('push_context', alias(token(prec(2, '`push_context')), '`push_context')),
-			optional(seq(',', sepBy1(',', $.identifier))),
+			optional(seq(',', sepBy1(',', $.modifier))),
 			choice(
 				field('body', $.block),
 				seq(field('context', $._expression), field('body', $.block)),
@@ -364,6 +367,18 @@ module.exports = grammar({
 
 		scope_directive: $ => prec.right(seq(
 			choice('#scope_file', '#scope_module', '#scope_export'),
+			optional(';'),
+		)),
+
+		scope_bind_directive: $ => prec.right(seq(
+			'#scope_bind',
+			'(',
+			field('scope', $._expression),
+			')',
+			'(',
+			sepBy(',', field('name', $.identifier)),
+			optional(','),
+			')',
 			optional(';'),
 		)),
 
@@ -428,7 +443,7 @@ module.exports = grammar({
 
 		insert_expression: $ => prec.right(seq(
 			choice('#insert', '#insert_internal'),
-			optional(seq(',', sepBy1(',', $.insert_modifier))),
+			optional(seq(',', sepBy1(',', $.modifier))),
 			optional($.insert_parameters),
 			choice(
 				seq('->', $._type, $.block),
@@ -436,8 +451,9 @@ module.exports = grammar({
 			),
 		)),
 
-		insert_modifier: $ => prec.right(seq(
-			$.identifier,
+		// `#insert,scope(s)`, `defer,scope(s)`, `push_context,defer_pop(s)`, `return,invoker`
+		modifier: $ => prec.right(seq(
+			field('name', $.identifier),
 			optional(seq('(', optional($._expression), ')')),
 		)),
 
@@ -1028,10 +1044,16 @@ module.exports = grammar({
 			'#compile_time',
 			'#this',
 			'#command_line_arguments',
+			'#scope_current',
+			'#scope_caller',
 		),
 
 		directive_call: $ => prec.right(seq(
-			choice('#location', '#exists', '#procedure_of_call', '#procedure_name'),
+			choice(
+				'#location', '#exists', '#procedure_of_call', '#procedure_name',
+				'#scope_ident', '#scope_arguments', '#scope_returns', '#scope_constants',
+				'#scope_body', '#scope_parent', '#scope_make',
+			),
 			optional(seq('(', sepBy(',', $._expression), ')')),
 		)),
 
