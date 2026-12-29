@@ -5,14 +5,11 @@ const PREC = {
 	RANGE: 2,
 	OR: 3,
 	AND: 4,
-	BOR: 5,
-	BXOR: 6,
-	BAND: 7,
-	EQ: 8,
-	CMP: 9,
-	SHIFT: 10,
-	ADD: 11,
-	MUL: 12,
+	COMPARE: 5,
+	ADD: 6,
+	MOD: 7,
+	MUL: 8,
+	BITWISE: 9,
 	UNARY: 13,
 	CAST: 14,
 	CALL: 16,
@@ -29,6 +26,32 @@ const OVERLOADABLE_OPS = [
 	'&&', '||', '!', '&', '|', '^', '~', '<<', '>>', '<<<', '>>>',
 	'+=', '-=', '*=', '/=', '%=', '&=', '|=', '^=', '&&=', '||=', '<<=', '>>=',
 ];
+
+const BINARY_OPS = [
+	[PREC.RANGE, '..'],
+	[PREC.OR, '||'],
+	[PREC.AND, '&&'],
+	[PREC.COMPARE, '=='],
+	[PREC.COMPARE, '!='],
+	[PREC.COMPARE, '<'],
+	[PREC.COMPARE, '<='],
+	[PREC.COMPARE, '>'],
+	[PREC.COMPARE, '>='],
+	[PREC.ADD, '+'],
+	[PREC.ADD, '-'],
+	[PREC.MOD, '%'],
+	[PREC.MUL, '*'],
+	[PREC.MUL, '/'],
+	[PREC.BITWISE, '&'],
+	[PREC.BITWISE, '|'],
+	[PREC.BITWISE, '^'],
+	[PREC.BITWISE, '<<'],
+	[PREC.BITWISE, '>>'],
+	[PREC.BITWISE, '<<<'],
+	[PREC.BITWISE, '>>>'],
+];
+
+const BRACE_OPERAND_OPS = BINARY_OPS.filter(([, operator]) => ['+', '-', '*', '/', '%', '!='].includes(operator));
 
 function sepBy1(sep, rule) {
 	return seq(rule, repeat(seq(sep, rule)));
@@ -156,25 +179,38 @@ module.exports = grammar({
 			$.prefix_dereference,
 		),
 
-		declaration: $ => prec.right(seq(
+		declaration: $ => seq(
 			repeat($._declaration_prefix),
 			sepBy1(',', $._declaration_name),
 			choice(
-				seq(
-					':',
-					optional(seq(
-						field('type', $._type),
-						repeat($._declaration_directive),
-					)),
-					optional(choice(
-						seq('=', field('value', $.value_list)),
-						seq(':', field('value', $.value_list)),
-					)),
-				),
-				seq(':=', field('value', $.value_list)),
-				seq('::', field('value', $.value_list)),
+				seq(':', optional($._declaration_type), ';'),
+				seq($._declaration_assign, field('value', $.value_list), ';'),
+				prec(-1, seq(':', field('type', choice($.struct_type, $.enum_type)))),
+				seq($._declaration_assign, field('value', alias($._block_value, $.value_list))),
 			),
-			optional(';'),
+		),
+
+		_declaration_type: $ => seq(
+			field('type', $._type),
+			repeat($._declaration_directive),
+		),
+
+		_declaration_assign: $ => choice(
+			':=',
+			'::',
+			seq(':', optional($._declaration_type), choice('=', ':')),
+		),
+
+		_block_value: $ => prec(-1, choice(
+			$.procedure,
+			$.inline_expression,
+			$.struct_type,
+			$.enum_type,
+			$.here_string,
+			$.ifx_expression,
+			$.run_expression,
+			$.code_expression,
+			$.insert_expression,
 		)),
 
 		_declaration_prefix: $ => choice($.using_clause, '#as'),
@@ -200,7 +236,7 @@ module.exports = grammar({
 		value_list: $ => prec.right(sepBy1(',', choice(
 			$._expression,
 			$.uninitialized,
-			$.brace_literal,
+			$._brace_value,
 			$.spread_expression,
 		))),
 
@@ -215,12 +251,14 @@ module.exports = grammar({
 			),
 		)),
 
-		assignment_statement: $ => prec.right(seq(
+		assignment_statement: $ => seq(
 			sepBy1(',', $._assignment_target),
 			field('operator', choice(...ASSIGN_OPS)),
-			field('right', $.value_list),
-			optional(';'),
-		)),
+			choice(
+				seq(field('right', $.value_list), ';'),
+				field('right', alias($._block_value, $.value_list)),
+			),
+		),
 
 		_assignment_target: $ => seq(
 			choice(
@@ -235,8 +273,10 @@ module.exports = grammar({
 			field('condition', $._expression),
 			optional('then'),
 			field('consequence', $._embedded_statement),
-			optional(seq('else', field('alternative', $._embedded_statement))),
+			optional(field('alternative', $.else_clause)),
 		)),
+
+		else_clause: $ => seq('else', field('body', $._embedded_statement)),
 
 		if_case_statement: $ => seq(
 			field('directive', choice('if', '#if')),
@@ -296,7 +336,7 @@ module.exports = grammar({
 				$._expression,
 				$.named_value,
 				$.uninitialized,
-				$.brace_literal,
+				$._brace_value,
 				$.spread_expression,
 			)),
 			optional(','),
@@ -305,7 +345,7 @@ module.exports = grammar({
 		named_value: $ => seq(
 			field('name', $.identifier),
 			'=',
-			field('value', choice($._expression, $.brace_literal, $.uninitialized)),
+			field('value', choice($._expression, $._brace_value, $.uninitialized)),
 		),
 
 		break_statement: $ => prec.right(seq(
@@ -606,7 +646,7 @@ module.exports = grammar({
 					':',
 					optional('..'),
 					field('type', $._type),
-					optional(seq('=', field('default', choice($._expression, $.uninitialized)))),
+					optional(seq('=', field('default', choice($._expression, $._brace_value, $.uninitialized)))),
 				),
 				seq($._parameter_name, ':=', field('default', $._expression)),
 				seq(optional('..'), field('type', $._type)),
@@ -635,7 +675,7 @@ module.exports = grammar({
 			optional('#must'),
 			field('name', $.identifier),
 			choice(
-				seq(':', field('type', $._type), optional(seq('=', field('default', $._expression)))),
+				seq(':', field('type', $._type), optional(seq('=', field('default', choice($._expression, $._brace_value))))),
 				seq(':=', field('default', $._expression)),
 			),
 		))),
@@ -822,14 +862,14 @@ module.exports = grammar({
 			$._expression,
 			$.named_argument,
 			$.uninitialized,
-			$.brace_literal,
+			$._brace_value,
 			$.spread_expression,
 		),
 
 		named_argument: $ => seq(
 			field('name', $.identifier),
 			'=',
-			field('value', choice($._expression, $.uninitialized, $.brace_literal, $.spread_expression)),
+			field('value', choice($._expression, $.uninitialized, $._brace_value, $.spread_expression)),
 		),
 
 		index_expression: $ => prec.left(PREC.CALL, seq(
@@ -851,38 +891,38 @@ module.exports = grammar({
 			field('operand', $._unary_expression),
 		)),
 
-		binary_expression: $ => {
-			const table = [
-				[PREC.RANGE, '..'],
-				[PREC.OR, '||'],
-				[PREC.AND, '&&'],
-				[PREC.BOR, '|'],
-				[PREC.BXOR, '^'],
-				[PREC.BAND, '&'],
-				[PREC.EQ, '=='],
-				[PREC.EQ, '!='],
-				[PREC.CMP, '<'],
-				[PREC.CMP, '<='],
-				[PREC.CMP, '>'],
-				[PREC.CMP, '>='],
-				[PREC.SHIFT, '<<'],
-				[PREC.SHIFT, '>>'],
-				[PREC.SHIFT, '<<<'],
-				[PREC.SHIFT, '>>>'],
-				[PREC.ADD, '+'],
-				[PREC.ADD, '-'],
-				[PREC.MUL, '*'],
-				[PREC.MUL, '/'],
-				[PREC.MUL, '%'],
-			];
-			return choice(...table.map(([p, op]) => prec.left(p, seq(
+		binary_expression: $ => choice(
+			...BINARY_OPS.map(([precedence, operator]) => prec.left(precedence, seq(
 				field('left', $._expression),
-				field('operator', op),
+				field('operator', operator),
 				field('right', $._expression),
-			))));
-		},
+			))),
+			...BRACE_OPERAND_OPS.map(([precedence, operator]) => prec.left(precedence, seq(
+				field('left', $._expression),
+				field('operator', operator),
+				field('right', $.brace_literal),
+			))),
+		),
 
-		parenthesized_expression: $ => seq('(', $._expression, ')'),
+		_brace_value: $ => choice(
+			$.brace_literal,
+			alias($._brace_binary_expression, $.binary_expression),
+		),
+
+		_brace_binary_expression: $ => choice(
+			...[...BRACE_OPERAND_OPS, [PREC.COMPARE, '==']].map(([precedence, operator]) => prec.left(precedence, seq(
+				field('left', $._brace_value),
+				field('operator', operator),
+				field('right', choice($._expression, $.brace_literal)),
+			))),
+			prec.left(PREC.COMPARE, seq(
+				field('left', $._expression),
+				field('operator', '=='),
+				field('right', $.brace_literal),
+			)),
+		),
+
+		parenthesized_expression: $ => seq('(', choice($._expression, $._brace_value), ')'),
 
 		cast_expression: $ => prec.right(PREC.CAST, seq(
 			'cast',
@@ -890,7 +930,7 @@ module.exports = grammar({
 			'(',
 			field('type', $._type),
 			')',
-			field('operand', $._unary_expression),
+			field('operand', choice($._unary_expression, $.brace_literal)),
 		)),
 
 		cast_call_expression: $ => seq(
@@ -937,14 +977,14 @@ module.exports = grammar({
 		_literal_field: $ => choice(
 			$._expression,
 			$.named_literal_field,
-			$.brace_literal,
+			$._brace_value,
 			$.uninitialized,
 		),
 
 		named_literal_field: $ => seq(
 			field('name', $._expression),
 			'=',
-			field('value', choice($._expression, $.brace_literal, $.uninitialized)),
+			field('value', choice($._expression, $._brace_value, $.uninitialized)),
 		),
 
 		array_literal: $ => choice(
@@ -952,20 +992,20 @@ module.exports = grammar({
 				field('type', $._postfix_expression),
 				'.',
 				'[',
-				sepBy(',', choice($._expression, $.brace_literal)),
+				sepBy(',', choice($._expression, $._brace_value)),
 				optional(','),
 				']',
 			))),
 			prec.left(PREC.MEMBER, seq(
 				'.',
 				'[',
-				sepBy(',', choice($._expression, $.brace_literal)),
+				sepBy(',', choice($._expression, $._brace_value)),
 				optional(','),
 				']',
 			)),
 			prec(-1, seq(
 				'[',
-				sepBy(',', choice($._expression, $.brace_literal)),
+				sepBy(',', choice($._expression, $._brace_value)),
 				optional(','),
 				']',
 			)),
@@ -1030,7 +1070,7 @@ module.exports = grammar({
 		load_expression: $ => prec.right(seq('#load', field('name', $.string_literal))),
 
 		library_expression: $ => prec.right(seq(
-			'#library',
+			choice('#library', '#system_library'),
 			optional(token.immediate(/(,[a-z_]+)+/)),
 			field('name', $.string_literal),
 		)),
@@ -1048,13 +1088,16 @@ module.exports = grammar({
 			'#scope_caller',
 		),
 
-		directive_call: $ => prec.right(seq(
-			choice(
-				'#location', '#exists', '#procedure_of_call', '#procedure_name',
-				'#scope_ident', '#scope_arguments', '#scope_returns', '#scope_constants',
-				'#scope_body', '#scope_parent', '#scope_make',
+		directive_call: $ => prec.right(choice(
+			seq(
+				choice(
+					'#location', '#exists', '#procedure_name',
+					'#scope_ident', '#scope_arguments', '#scope_returns', '#scope_constants',
+					'#scope_body', '#scope_parent', '#scope_make',
+				),
+				optional(seq('(', sepBy(',', $._expression), ')')),
 			),
-			optional(seq('(', sepBy(',', $._expression), ')')),
+			seq('#procedure_of_call', $._postfix_expression),
 		)),
 
 		comment: _ => token(seq('//', /[^\n]*/)),

@@ -50,4 +50,4 @@ extern void (*ts_current_free)(void *ptr);
 }
 #endif
 
-#endif
+#endif // TREE_SITTER_ALLOC_H_

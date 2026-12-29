@@ -114,11 +114,9 @@ struct TSLanguage {
   uint32_t production_id_count;
   uint32_t field_count;
   uint16_t max_alias_sequence_length;
-
   const uint16_t *parse_table;
   const uint16_t *small_parse_table;
   const uint32_t *small_parse_table_map;
-
   const TSParseActionEntry *parse_actions;
   const char *const *symbol_names;
   const char *const *field_names;
@@ -126,16 +124,12 @@ struct TSLanguage {
   const TSFieldMapEntry *field_map_entries;
   const TSSymbolMetadata *symbol_metadata;
   const TSSymbol *public_symbol_map;
-
   const uint16_t *alias_map;
   const TSSymbol *alias_sequences;
-
   const TSLexerMode *lex_modes;
   bool (*lex_fn)(TSLexer *, TSStateId);
-
   bool (*keyword_lex_fn)(TSLexer *, TSStateId);
   TSSymbol keyword_capture_token;
-
   struct {
     const bool *states;
     const TSSymbol *symbol_map;
@@ -145,18 +139,14 @@ struct TSLanguage {
     unsigned (*serialize)(void *, char *);
     void (*deserialize)(void *, const char *, unsigned);
   } external_scanner;
-
   const TSStateId *primary_state_ids;
   const char *name;
   const TSSymbol *reserved_words;
-
   uint16_t max_reserved_word_set_size;
   uint32_t supertype_count;
-
   const TSSymbol *supertype_symbols;
   const TSMapSlice *supertype_map_slices;
   const TSSymbol *supertype_map_entries;
-
   TSLanguageMetadata metadata;
 };
 
@@ -178,6 +168,10 @@ static inline bool set_contains(const TSCharacterRange *ranges, uint32_t len,
   const TSCharacterRange *range = &ranges[index];
   return (lookahead >= range->start && lookahead <= range->end);
 }
+
+/*
+ *  Lexer Macros
+ */
 
 #ifdef _MSC_VER
 #define UNUSED __pragma(warning(suppress : 4101))
@@ -228,6 +222,10 @@ static inline bool set_contains(const TSCharacterRange *ranges, uint32_t len,
   lexer->mark_end(lexer);
 
 #define END_STATE() return result;
+
+/*
+ *  Parse Table Macros
+ */
 
 #define SMALL_STATE(id) ((id) - LARGE_STATE_COUNT)
 
@@ -289,4 +287,4 @@ static inline bool set_contains(const TSCharacterRange *ranges, uint32_t len,
 }
 #endif
 
-#endif
+#endif // TREE_SITTER_PARSER_H_
