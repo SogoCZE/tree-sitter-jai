@@ -4071,10 +4071,6 @@
           "named": true
         },
         {
-          "type": "scope_directive",
-          "named": true
-        },
-        {
           "type": "through_directive",
           "named": true
         },
@@ -4393,10 +4389,6 @@
             "named": true
           },
           {
-            "type": "scope_directive",
-            "named": true
-          },
-          {
             "type": "through_directive",
             "named": true
           },
@@ -4549,10 +4541,6 @@
         },
         {
           "type": "scope_bind_directive",
-          "named": true
-        },
-        {
-          "type": "scope_directive",
           "named": true
         },
         {
@@ -5111,10 +5099,6 @@
           },
           {
             "type": "scope_bind_directive",
-            "named": true
-          },
-          {
-            "type": "scope_directive",
             "named": true
           },
           {
@@ -6003,10 +5987,6 @@
           },
           {
             "type": "scope_bind_directive",
-            "named": true
-          },
-          {
-            "type": "scope_directive",
             "named": true
           },
           {
@@ -9278,10 +9258,6 @@
           "named": true
         },
         {
-          "type": "scope_directive",
-          "named": true
-        },
-        {
           "type": "through_directive",
           "named": true
         },
@@ -11949,7 +11925,125 @@
   {
     "type": "scope_directive",
     "named": true,
-    "fields": {}
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "add_context_directive",
+          "named": true
+        },
+        {
+          "type": "asm_statement",
+          "named": true
+        },
+        {
+          "type": "assert_directive",
+          "named": true
+        },
+        {
+          "type": "assignment_statement",
+          "named": true
+        },
+        {
+          "type": "block",
+          "named": true
+        },
+        {
+          "type": "break_statement",
+          "named": true
+        },
+        {
+          "type": "bytes_directive",
+          "named": true
+        },
+        {
+          "type": "checked_block",
+          "named": true
+        },
+        {
+          "type": "continue_statement",
+          "named": true
+        },
+        {
+          "type": "declaration",
+          "named": true
+        },
+        {
+          "type": "defer_statement",
+          "named": true
+        },
+        {
+          "type": "empty_statement",
+          "named": true
+        },
+        {
+          "type": "expression_statement",
+          "named": true
+        },
+        {
+          "type": "for_statement",
+          "named": true
+        },
+        {
+          "type": "if_case_statement",
+          "named": true
+        },
+        {
+          "type": "if_statement",
+          "named": true
+        },
+        {
+          "type": "module_parameters_directive",
+          "named": true
+        },
+        {
+          "type": "no_reset_statement",
+          "named": true
+        },
+        {
+          "type": "placeholder_directive",
+          "named": true
+        },
+        {
+          "type": "poke_name_directive",
+          "named": true
+        },
+        {
+          "type": "program_export_directive",
+          "named": true
+        },
+        {
+          "type": "push_context_statement",
+          "named": true
+        },
+        {
+          "type": "remove_statement",
+          "named": true
+        },
+        {
+          "type": "return_statement",
+          "named": true
+        },
+        {
+          "type": "scope_bind_directive",
+          "named": true
+        },
+        {
+          "type": "through_directive",
+          "named": true
+        },
+        {
+          "type": "using_statement",
+          "named": true
+        },
+        {
+          "type": "while_statement",
+          "named": true
+        }
+      ]
+    }
   },
   {
     "type": "source_file",
@@ -14223,10 +14317,6 @@
           },
           {
             "type": "scope_bind_directive",
-            "named": true
-          },
-          {
-            "type": "scope_directive",
             "named": true
           },
           {

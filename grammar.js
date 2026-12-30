@@ -109,7 +109,7 @@ module.exports = grammar({
 	inline: $ => [],
 
 	rules: {
-		source_file: $ => repeat($._statement),
+		source_file: $ => repeat(choice($._statement, $.scope_directive)),
 
 		_statement: $ => choice(
 			$._common_statement,
@@ -141,7 +141,6 @@ module.exports = grammar({
 			$.bytes_directive,
 			$.asm_statement,
 			$.checked_block,
-			$.scope_directive,
 			$.scope_bind_directive,
 			$.module_parameters_directive,
 			$.add_context_directive,
@@ -152,7 +151,7 @@ module.exports = grammar({
 			$.empty_statement,
 		),
 
-		block: $ => seq('{', repeat($._statement), '}'),
+		block: $ => seq('{', repeat(choice($._statement, $.scope_directive)), '}'),
 
 		empty_statement: _ => ';',
 
@@ -284,7 +283,7 @@ module.exports = grammar({
 			field('value', $._expression),
 			'==',
 			'{',
-			repeat(choice($.case_clause, $._statement)),
+			repeat(choice($.case_clause, $._statement, $.scope_directive)),
 			'}',
 		),
 
@@ -292,7 +291,7 @@ module.exports = grammar({
 			'case',
 			optional(field('value', sepBy1(',', $._expression))),
 			';',
-			repeat($._statement),
+			repeat(choice($._statement, $.scope_directive)),
 		)),
 
 		while_statement: $ => prec.right(seq(
@@ -407,7 +406,7 @@ module.exports = grammar({
 
 		scope_directive: $ => prec.right(seq(
 			choice('#scope_file', '#scope_module', '#scope_export'),
-			optional(';'),
+			repeat($._statement),
 		)),
 
 		scope_bind_directive: $ => prec.right(seq(
@@ -589,6 +588,7 @@ module.exports = grammar({
 			'{',
 			repeat(choice(
 				$._statement,
+				$.scope_directive,
 				$.union_binding,
 				$.overlay_member,
 			)),
