@@ -9,4 +9,5 @@
   (case_clause)
   (while_statement)
   (for_statement)
+  (scope_directive)
 ] @context
